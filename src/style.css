@@ -1,0 +1,252 @@
+:root {
+  color: #eef3ff;
+  background: #050812;
+  font-family:
+    Inter, "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+#solar-system {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #050812;
+}
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px;
+  border: 1px solid rgba(158, 183, 255, 0.24);
+  border-radius: 8px;
+  background: rgba(8, 14, 29, 0.84);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
+}
+
+.toolbar__title {
+  display: grid;
+  min-width: 188px;
+  margin-right: 6px;
+}
+
+.toolbar__title span {
+  font-weight: 700;
+}
+
+.toolbar__title small {
+  color: #9fb2d8;
+  font-size: 12px;
+}
+
+button,
+select {
+  height: 36px;
+  border: 1px solid rgba(153, 181, 255, 0.34);
+  border-radius: 6px;
+  color: #eef3ff;
+  background: rgba(24, 36, 65, 0.92);
+  cursor: pointer;
+}
+
+button {
+  min-width: 76px;
+  padding: 0 12px;
+}
+
+button:hover,
+select:hover {
+  border-color: rgba(197, 213, 255, 0.72);
+  background: rgba(35, 52, 91, 0.96);
+}
+
+.control {
+  display: grid;
+  grid-template-columns: auto 132px 44px;
+  align-items: center;
+  gap: 8px;
+  color: #c7d4ef;
+  font-size: 13px;
+}
+
+.control input[type="range"] {
+  width: 132px;
+  accent-color: #70c7ff;
+}
+
+.control output {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px;
+  color: #c7d4ef;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.switch input {
+  width: 16px;
+  height: 16px;
+  accent-color: #70c7ff;
+}
+
+.info-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  width: min(360px, calc(100vw - 36px));
+  min-height: 168px;
+  padding: 18px;
+  border: 1px solid rgba(158, 183, 255, 0.24);
+  border-radius: 8px;
+  background: rgba(8, 14, 29, 0.86);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(14px);
+}
+
+.info-panel__hint {
+  margin: 0;
+  color: #9fb2d8;
+}
+
+.planet-info {
+  display: grid;
+  gap: 10px;
+}
+
+.planet-info h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.planet-info h2 span {
+  display: block;
+  margin-top: 4px;
+  color: #9fb2d8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.planet-info dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px 10px;
+  margin: 0;
+  color: #d8e3ff;
+  font-size: 13px;
+}
+
+.planet-info dt {
+  color: #8fa2c7;
+}
+
+.planet-info dd {
+  margin: 0;
+}
+
+.planet-info p {
+  margin: 0;
+  color: #c9d8f6;
+  font-size: 13px;
+}
+
+.mode-note {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  max-width: 420px;
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 199, 255, 0.34);
+  border-radius: 8px;
+  color: #dcefff;
+  background: rgba(7, 21, 39, 0.82);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .toolbar {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+
+  .toolbar__title {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+    max-height: 48vh;
+    overflow: auto;
+  }
+
+  .control {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .control input[type="range"] {
+    width: 100%;
+  }
+
+  .info-panel {
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    max-height: 42vh;
+    overflow: auto;
+  }
+
+  .mode-note {
+    left: 10px;
+    right: 10px;
+    bottom: calc(42vh + 22px);
+    max-width: none;
+  }
+}
